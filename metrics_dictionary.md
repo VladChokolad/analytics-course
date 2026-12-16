@@ -50,3 +50,29 @@ SELECT
 FROM olist_orders_dataset
 WHERE order_delivered_customer_date IS NOT NULL;
 ⚠️ ::date — приведение к дате (пройдём на занятии 4). IS NOT NULL — исключаем недошедшие заказы.
+
+
+
+Порядок выполнения SQL (важно!)
+Чтобы никогда не путаться, запомни, в каком порядке база данных на самом деле читает твой запрос:
+FROM (откуда берем)
+WHERE (отсеиваем лишние строки)
+GROUP BY (собираем в кучки)
+HAVING (отсеиваем лишние кучки)
+SELECT (выбираем, что показать)
+ORDER BY (сортируем)
+LIMIT (обрезаем)
+
+
+## 8. Среднее время доставки (Average Delivery Time)
+- **Смысл:** сколько дней в среднем едет заказ от покупки до получения клиентом.
+- **Формула:** AVG(order_delivered_customer_date - order_purchase_timestamp)
+- **Источник:** `olist_orders_dataset`
+- **SQL:**
+  ```sql
+  SELECT 
+      AVG(
+          (order_delivered_customer_date - order_purchase_timestamp)::INTEGER
+      ) AS avg_delivery_days
+  FROM olist_orders_dataset
+  WHERE order_delivered_customer_date IS NOT NULL;
